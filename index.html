@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Gra kalkulator: klawisze mają nóżki, rozbiegają się po ekranie, a Ty musisz wyklikać pokazane działanie." />
+    <meta name="theme-color" content="#0a0d18" />
+    <title>Uciekające klawisze — gra kalkulator</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.6' y='1.2' width='20.8' height='21.6' rx='5' fill='%23131a2e'/%3E%3Crect x='5.4' y='4.8' width='13.2' height='5.2' rx='1.6' fill='%23ffb264'/%3E%3Ccircle cx='8.4' cy='14' r='1.5' fill='%23eef1ff'/%3E%3Ccircle cx='12' cy='14' r='1.5' fill='%23eef1ff'/%3E%3Ccircle cx='15.6' cy='14' r='1.5' fill='%23eef1ff'/%3E%3Ccircle cx='8.4' cy='18.4' r='1.5' fill='%23eef1ff'/%3E%3Ccircle cx='12' cy='18.4' r='1.5' fill='%23eef1ff'/%3E%3Ccircle cx='15.6' cy='18.4' r='1.5' fill='%23eef1ff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3.2" y="2.2" width="17.6" height="19.6" rx="4.2" stroke="currentColor" stroke-width="1.7" />
+              <rect x="6.6" y="5.4" width="10.8" height="4" rx="1.4" fill="currentColor" />
+              <circle cx="8.4" cy="13.4" r="1.2" fill="currentColor" />
+              <circle cx="12" cy="13.4" r="1.2" fill="currentColor" />
+              <circle cx="15.6" cy="13.4" r="1.2" fill="currentColor" />
+              <circle cx="8.4" cy="17.4" r="1.2" fill="currentColor" />
+              <circle cx="12" cy="17.4" r="1.2" fill="currentColor" />
+              <circle cx="15.6" cy="17.4" r="1.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand__name">Uciekające<br />klawisze</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__label">Punkty</span>
+            <b class="stat__value" id="score">0</b>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Seria</span>
+            <b class="stat__value" id="streak">0</b>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Rekord</span>
+            <b class="stat__value" id="best">0</b>
+          </div>
+        </div>
+
+        <div class="hud__actions">
+          <button
+            class="icon-btn"
+            id="soundBtn"
+            type="button"
+            aria-label="Wycisz dźwięk"
+            aria-pressed="true"
+            title="Dźwięk"
+          >
+            <svg class="icon icon--on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M3.6 9.4h3.2L11.8 5.4v13.2l-5-4H3.6a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15.4 8.5a5.2 5.2 0 0 1 0 7M18.2 5.8a9 9 0 0 1 0 12.4"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="icon icon--off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M3.6 9.4h3.2L11.8 5.4v13.2l-5-4H3.6a1 1 0 0 1-1-1v-3.2a1 1 0 0 1 1-1Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m16.2 9.6 4.4 4.8M20.6 9.6l-4.4 4.8"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pauza" title="Pauza">
+            <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="currentColor" />
+              <rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="currentColor" />
+            </svg>
+            <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8.4 5.1c0-.9 1-1.5 1.8-.9l9 6.1c.7.5.7 1.5 0 2l-9 6.1c-.8.5-1.8 0-1.8-.9V5.1Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="calc" id="calc">
+        <div class="calc__display">
+          <span class="display__label">Wyklikaj działanie</span>
+          <div class="display__seq" id="seq" aria-live="polite" aria-atomic="true"></div>
+          <div class="display__result" id="result"></div>
+        </div>
+
+        <div class="calc__timer" aria-hidden="true"><i id="timerBar"></i></div>
+
+        <div class="calc__field" id="field">
+          <div class="overlay" id="overlay">
+            <h1 class="overlay__title" id="overlayTitle">Klawisze uciekły!</h1>
+            <p class="overlay__text" id="overlayText"></p>
+            <button class="btn btn--primary" id="overlayBtn" type="button">Zaczynamy</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="controls">
+        <label class="slider">
+          <span class="slider__head"><span>Tempo</span><b id="speedLabel">5</b></span>
+          <input id="speed" type="range" min="1" max="10" step="1" value="5" />
+        </label>
+
+        <label class="slider">
+          <span class="slider__head"><span>Chaos</span><b id="chaosLabel">4</b></span>
+          <input id="chaos" type="range" min="1" max="10" step="1" value="4" />
+        </label>
+
+        <button class="btn btn--ghost" id="resetBtn" type="button">Od nowa</button>
+      </footer>
+    </div>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
